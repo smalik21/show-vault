@@ -362,7 +362,7 @@ For navigation routes:
   const raw = response.text ?? "";
   const text = extractJSON(raw);
 
-  console.log("LLM Response:\n", text);
+  // console.log("LLM Response:\n", text);
 
   const parsed = safeJSONParse(text);
   const validatedResponse = validateAgentResponse(parsed);

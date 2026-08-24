@@ -56,7 +56,7 @@ export async function runAI(
   // Loop until LLM provides a final answer
   while (iterations < MAX_ITERATIONS) {
     iterations++;
-    console.log(`\n=== Iteration ${iterations} ===`);
+    // console.log(`\n=== Iteration ${iterations} ===`);
 
     try {
       // Call the LLM with current history (no duplicate message)
@@ -68,13 +68,13 @@ export async function runAI(
         contentDict,
       );
 
-      console.log("LLM Response:\n", agentResult);
+      // console.log("LLM Response:\n", agentResult);
 
       // Check if this is a final text response
       if ("text" in agentResult && "final" in agentResult) {
         if (agentResult.final === true) {
           // LLM is done! Return the final answer
-          console.log("Final answer received from LLM");
+          // console.log("Final answer received from LLM");
 
           // Add the final assistant response to toolHistory for LLM context
           toolHistory.push({
@@ -114,7 +114,7 @@ export async function runAI(
       if ("tool" in agentResult && agentResult.tool) {
         const toolCall = agentResult as ToolCallResponse;
 
-        console.log(`Executing tool: ${toolCall.tool}`);
+        // console.log(`Executing tool: ${toolCall.tool}`);
 
         try {
           // Execute the tool
@@ -123,7 +123,7 @@ export async function runAI(
             toolCall.arguments,
           );
 
-          console.log(`Tool result from ${toolCall.tool}:`, toolResult);
+          // console.log(`Tool result from ${toolCall.tool}:`, toolResult);
 
           // Track the latest searched/detailed content ID for navigation
           if (
@@ -157,9 +157,9 @@ export async function runAI(
               title: contentTitle,
             };
 
-            console.log(
-              `Added to dictionary: "${contentTitle}" (${contentType} ID: ${contentId})`,
-            );
+            // console.log(
+            //   `Added to dictionary: "${contentTitle}" (${contentType} ID: ${contentId})`,
+            // );
           } else if (
             (toolCall.tool === "get_movie_details" ||
               toolCall.tool === "get_tv_details") &&
@@ -182,9 +182,9 @@ export async function runAI(
               title: contentTitle,
             };
 
-            console.log(
-              `Added to dictionary: "${contentTitle}" (${contentType} ID: ${contentId})`,
-            );
+            // console.log(
+            //   `Added to dictionary: "${contentTitle}" (${contentType} ID: ${contentId})`,
+            // );
           } else if (
             toolCall.tool === "search_people" &&
             toolResult &&
@@ -211,9 +211,9 @@ export async function runAI(
               title: contentTitle,
             };
 
-            console.log(
-              `Added to dictionary: "${contentTitle}" (person ID: ${contentId})`,
-            );
+            // console.log(
+            //   `Added to dictionary: "${contentTitle}" (person ID: ${contentId})`,
+            // );
           } else if (
             toolCall.tool === "get_person_details" &&
             toolResult &&
@@ -232,9 +232,9 @@ export async function runAI(
               title: contentTitle,
             };
 
-            console.log(
-              `Added to dictionary: "${contentTitle}" (person ID: ${contentId})`,
-            );
+            // console.log(
+            //   `Added to dictionary: "${contentTitle}" (person ID: ${contentId})`,
+            // );
           }
 
           // Validate navigate_to calls - only allow IDs from dictionary
@@ -257,14 +257,14 @@ export async function runAI(
                 const errorMessage = `❌ INVALID ID ERROR: The ID ${routeId} is not in the known content dictionary. This ID was not retrieved from any search or details API call. You must only navigate to items that have been found through searches. Please search for the item first, then navigate.`;
 
                 console.error(errorMessage);
-                console.log(
-                  `Dictionary contains these IDs:`,
-                  Object.values(contentDict).map((item) => ({
-                    id: item.id,
-                    title: item.title,
-                    type: item.type,
-                  })),
-                );
+                // console.log(
+                //   `Dictionary contains these IDs:`,
+                //   Object.values(contentDict).map((item) => ({
+                //     id: item.id,
+                //     title: item.title,
+                //     type: item.type,
+                //   })),
+                // );
 
                 // Add error message to history and continue loop
                 toolHistory.push({
