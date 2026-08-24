@@ -346,7 +346,7 @@ For navigation routes:
     : "\n\nBased on the conversation history above, decide your next action:\n- If you already have the information needed, provide a final response with final: true\n- If you need more data, check if it's already in the history before calling a tool\n- Only call a tool if you need information not yet retrieved\n- Be honest if certain information isn't available";
 
   const response = await ai.models.generateContent({
-    model: "gemini-3.1-flash-lite-preview",
+    model: "gemini-3.1-flash-lite",
     contents: [
       {
         role: "user",

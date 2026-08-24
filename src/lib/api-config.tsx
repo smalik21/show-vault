@@ -30,11 +30,8 @@ export const PostApi = async (url: string, payload: unknown) => {
 };
 
 export const IsLocalhost = () => {
-  if (typeof window !== "undefined") {
-    return (
-      window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1"
-    );
+  if (process.env.LOCALHOST !== undefined) {
+    return process.env.LOCALHOST === "true";
   }
   return process.env.NODE_ENV === "development";
 };
