@@ -35,7 +35,11 @@ const CardItem = (vm: CardPropsType) => {
   };
 
   return (
-    <Link className={styles.cardItem} href={`/${getMediaRoute()}/${vm.id}`}>
+    <Link
+      className={styles.cardItem}
+      href={`/${getMediaRoute()}/${vm.id}`}
+      prefetch={false}
+    >
       <header className={styles.imageContainer}>
         {vm.imageSrc ? (
           <Image

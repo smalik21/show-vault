@@ -6,6 +6,9 @@ import CardsContainer from "@/components/ui/cards-container";
 import Image from "next/image";
 import { ProfileIcon } from "@/lib/icons";
 
+export const dynamic = "force-static";
+export const revalidate = 3600;
+
 const PersonDetails = async ({
   params: paramsPromise,
 }: {

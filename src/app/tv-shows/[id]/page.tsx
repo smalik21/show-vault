@@ -11,6 +11,9 @@ import CastSection from "@/components/ui/cast-section";
 import SectionHeader from "@/components/ui/section-header";
 import CardsContainer from "@/components/ui/cards-container";
 
+export const dynamic = "force-static";
+export const revalidate = 3600;
+
 const TvDetails = async ({
   params: paramsPromise,
 }: {

@@ -19,6 +19,7 @@ const CastSection = (vm: CastSectionPropsType) => {
           const imageSrc = GetMediumImagePath(member.profile_path);
           return (
             <Link
+              prefetch={false}
               href={`/people/${member.id}`}
               key={`cast-member-${member.id}`}
               className={styles.member}
